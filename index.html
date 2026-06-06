@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>TA Experience Portal — Spring 2026</title>
+<style>
+  /* =================================================================
+     PUBP 6725 — Assignment 1 Go Phish
+     Landing page styled as a GT-branded administrative survey portal.
+     This page is NON-FUNCTIONAL:
+       - The login form does not POST anywhere.
+       - On submit, it redirects to the real Canvas login.
+       - No data is captured, stored, or transmitted.
+     GT brand colors and typography conventions referenced from
+     publicly available GT brand guidelines.
+     ================================================================= */
+
+  :root {
+    --gt-navy: #003057;
+    --gt-navy-dark: #002645;
+    --gt-gold: #B3A369;
+    --gt-gold-light: #C7B987;
+    --gt-tech-gold: #EAAA00;
+    --ink: #1A1A1A;
+    --ink-soft: #4A4A4A;
+    --ink-muted: #767676;
+    --line: #D9D9D9;
+    --bg: #FFFFFF;
+    --bg-soft: #F4F6F8;
+    --bg-tint: #FAFBFC;
+    --shadow-sm: 0 1px 2px rgba(0, 48, 87, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 48, 87, 0.08);
+    --shadow-lg: 0 12px 32px rgba(0, 48, 87, 0.10);
+    --radius: 4px;
+    --radius-lg: 8px;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Monaco, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--bg-soft);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--gt-navy); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: var(--gt-tech-gold); }
+
+  /* ---------- Top utility bar ---------- */
+  .utility-bar {
+    background: var(--gt-navy-dark);
+    color: #fff;
+    font-size: 0.78rem;
+    padding: 0.4rem 0;
+  }
+  .utility-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .utility-bar a { color: #fff; text-decoration: none; opacity: 0.85; margin-left: 1.25rem; }
+  .utility-bar a:hover { opacity: 1; }
+
+  /* ---------- Main header ---------- */
+  .main-header {
+    background: var(--gt-navy);
+    color: #fff;
+    padding: 1.4rem 0;
+    border-bottom: 4px solid var(--gt-gold);
+  }
+  .main-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .brand-mark {
+    width: 52px;
+    height: 52px;
+    background: var(--gt-gold);
+    color: var(--gt-navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: bold;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    letter-spacing: -1px;
+  }
+  .brand-text { line-height: 1.15; }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .brand-tagline {
+    font-size: 0.78rem;
+    opacity: 0.78;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-top: 0.15rem;
+  }
+  .header-nav {
+    display: flex;
+    gap: 1.75rem;
+    font-size: 0.92rem;
+  }
+  .header-nav a {
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.88;
+    transition: opacity 0.15s;
+    padding-bottom: 0.2rem;
+    border-bottom: 2px solid transparent;
+  }
+  .header-nav a:hover { opacity: 1; border-bottom-color: var(--gt-gold); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+    padding: 3rem 0 2.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .container {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .hero-content { padding-top: 0.5rem; }
+  .hero-eyebrow {
+    color: var(--gt-navy);
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--gt-gold);
+    vertical-align: middle;
+    margin-right: 0.7rem;
+    transform: translateY(-2px);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gt-navy);
+    line-height: 1.15;
+    margin: 0 0 1.1rem;
+    letter-spacing: -0.5px;
+  }
+  .hero-subtitle {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 36rem;
+    margin: 0 0 1.75rem;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.25rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-top: 1.5rem;
+  }
+  .hero-meta-item { font-size: 0.88rem; }
+  .hero-meta-label {
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.7rem;
+    margin-bottom: 0.2rem;
+  }
+  .hero-meta-value { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Sign-in card ---------- */
+  .signin-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 2rem 2rem 1.75rem;
+    border-top: 4px solid var(--gt-gold);
+    position: relative;
+  }
+  .signin-card::before {
+    content: "SECURE PORTAL";
+    position: absolute;
+    top: -0.7rem;
+    right: 1.25rem;
+    background: var(--gt-gold);
+    color: var(--gt-navy);
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius);
+  }
+  .signin-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--gt-navy);
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+  }
+  .signin-desc {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    margin: 0 0 1.5rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .form-group { margin-bottom: 1rem; }
+  .form-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.2px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--bg);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--gt-navy);
+    box-shadow: 0 0 0 3px rgba(0, 48, 87, 0.08);
+  }
+  .form-helper {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-top: 0.3rem;
+  }
+  .form-helper a { color: var(--gt-navy); }
+
+  .form-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 0 1.25rem;
+    font-size: 0.85rem;
+  }
+  .form-row label { display: flex; align-items: center; gap: 0.4rem; color: var(--ink-soft); }
+  .form-row label input { accent-color: var(--gt-navy); }
+
+  .signin-button {
+    width: 100%;
+    padding: 0.85rem;
+    background: var(--gt-navy);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    font-family: var(--font-sans);
+  }
+  .signin-button:hover { background: var(--gt-navy-dark); }
+  .signin-button:active { transform: translateY(1px); }
+
+  .signin-divider {
+    text-align: center;
+    margin: 1.25rem 0 1rem;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    position: relative;
+  }
+  .signin-divider::before, .signin-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 38%;
+    height: 1px;
+    background: var(--line);
+  }
+  .signin-divider::before { left: 0; }
+  .signin-divider::after { right: 0; }
+  .signin-help {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  /* ---------- Info section ---------- */
+  .info-section {
+    padding: 2.5rem 0 3rem;
+    background: var(--bg-soft);
+  }
+  .info-section .container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+  .info-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.4rem;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  .info-card-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    color: var(--gt-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+    border: 1.5px solid var(--gt-gold);
+  }
+  .info-card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--gt-navy);
+    font-size: 1.05rem;
+    margin: 0 0 0.4rem;
+  }
+  .info-card-body {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    background: var(--gt-navy);
+    color: #fff;
+    padding: 2.25rem 0 1.5rem;
+    font-size: 0.85rem;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+  }
+  .footer-brand-blurb {
+    color: rgba(255, 255, 255, 0.75);
+    margin: 0;
+    line-height: 1.55;
+  }
+  .footer-col-title {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gt-gold);
+    margin: 0 0 0.8rem;
+    font-weight: 700;
+  }
+  .footer-col ul { list-style: none; padding: 0; margin: 0; }
+  .footer-col li { margin-bottom: 0.45rem; }
+  .footer-col a {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+  }
+  .footer-col a:hover { color: var(--gt-gold); text-decoration: underline; }
+
+  .footer-bottom {
+    padding-top: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.78rem;
+  }
+
+  /* ---------- Container ---------- */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero .container { grid-template-columns: 1fr; gap: 2rem; }
+    .info-section .container { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .header-nav { display: none; }
+    .hero-title { font-size: 1.85rem; }
+  }
+  @media (max-width: 540px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .utility-bar .container { font-size: 0.72rem; }
+    .utility-bar a { margin-left: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== UTILITY BAR ============== -->
+<div class="utility-bar">
+  <div class="container">
+    <span>Office of Graduate Studies&nbsp;&nbsp;|&nbsp;&nbsp;Spring 2026 Term</span>
+    <span>
+      <a href="#">Help</a>
+      <a href="#">Privacy</a>
+      <a href="#">Contact</a>
+    </span>
+  </div>
+</div>
+
+<!-- ============== HEADER ============== -->
+<header class="main-header">
+  <div class="container">
+    <a href="#" class="brand">
+      <div class="brand-mark">GT</div>
+      <div class="brand-text">
+        <div class="brand-name">TA Experience Portal</div>
+        <div class="brand-tagline">Graduate Teaching Operations</div>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <a href="#">About</a>
+      <a href="#">Surveys</a>
+      <a href="#">Resources</a>
+      <a href="#">Support</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============== HERO + SIGN IN ============== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Spring 2026 — Required Survey</div>
+      <h1 class="hero-title">Graduate TA Experience Survey</h1>
+      <p class="hero-subtitle">
+        The Office of Graduate Studies collects structured feedback from
+        teaching assistants each semester to inform TA assignments, stipend
+        planning, and course support for the following academic year.
+        Your response is confidential and takes approximately five minutes.
+      </p>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Estimated Time</div>
+          <div class="hero-meta-value">5 minutes</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Response Deadline</div>
+          <div class="hero-meta-value">Friday, 11:59 PM EST</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Confidentiality</div>
+          <div class="hero-meta-value">Anonymized in aggregate</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Survey ID</div>
+          <div class="hero-meta-value">GTO-SP26-TAEXP</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== SIGN IN CARD ============== -->
+    <div class="signin-card">
+      <h2 class="signin-title">Sign in to continue</h2>
+      <p class="signin-desc">
+        Use your course-platform credentials to access the survey.
+        Do not use your GT SSO credentials.
+      </p>
+
+      <form id="signin-form" autocomplete="off" novalidate>
+        <div class="form-group">
+          <label for="username" class="form-label">Username or email</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-input"
+            placeholder="e.g., jdoe3 or jdoe3@example.edu"
+            autocomplete="off"
+          >
+          <div class="form-helper">
+            Use the username associated with your instructor account.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            placeholder="Enter your password"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="form-row">
+          <label>
+            <input type="checkbox"> Remember me on this device
+          </label>
+          <a href="#" onclick="event.preventDefault();">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="signin-button">Sign in &amp; Continue to Survey</button>
+      </form>
+
+      <div class="signin-divider">Need access?</div>
+      <p class="signin-help">
+        If you're a new TA this semester, contact your department coordinator
+        to be added to the survey roster.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== INFO CARDS ============== -->
+<section class="info-section">
+  <div class="container">
+    <div class="info-card">
+      <div class="info-card-icon">1</div>
+      <h3 class="info-card-title">Why we collect this</h3>
+      <p class="info-card-body">
+        Survey responses inform TA assignment decisions, course staffing
+        levels, and stipend planning for the upcoming academic year.
+      </p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">2</div>
+      <h3 class="info-card-title">How it's used</h3>
+      <p class="info-card-body">
+        Individual responses are anonymized before being shared with course
+        staff. Aggregated results inform departmental planning only.
+      </p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">3</div>
+      <h3 class="info-card-title">Questions or issues</h3>
+      <p class="info-card-body">
+        Contact Graduate Teaching Operations or your department coordinator.
+        Technical issues should be reported to the survey administrator.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col">
+        <p class="footer-brand-name">TA Experience Portal</p>
+        <p class="footer-brand-blurb">
+          Administered by the Office of Graduate Studies in coordination
+          with the College of Computing and partner academic units.
+        </p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Portal</p>
+        <ul>
+          <li><a href="#">About this survey</a></li>
+          <li><a href="#">Privacy notice</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Resources</p>
+        <ul>
+          <li><a href="#">TA handbook</a></li>
+          <li><a href="#">Stipend information</a></li>
+          <li><a href="#">Course staffing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Contact</p>
+        <ul>
+          <li><a href="#">Graduate Studies</a></li>
+          <li><a href="#">Survey admin</a></li>
+          <li><a href="#">Report an issue</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Office of Graduate Studies. Internal administrative portal.</span>
+      <span>Spring 2026 Term&nbsp;&nbsp;|&nbsp;&nbsp;Survey ID: GTO-SP26-TAEXP</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ===================================================================
+     NON-FUNCTIONAL FORM HANDLER
+     -------------------------------------------------------------------
+     Per assignment constraints (PUBP 6725, Spring 2026):
+       - No data is captured, stored, transmitted, or logged.
+       - The form submission triggers a redirect to the legitimate
+         Georgia Tech Canvas login page.
+       - This page exists solely to demonstrate the visual/social
+         engineering portion of the campaign.
+     =================================================================== */
+
+  document.getElementById('signin-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    // Redirect to the real Canvas login. No credential data is read,
+    // captured, or transmitted before this redirect.
+    window.location.href = 'https://gatech.instructure.com/login/canvas';
+  });
+
+  // Defensive: also block any attempt to capture values programmatically
+  // by clearing form inputs before any unload event.
+  window.addEventListener('beforeunload', function() {
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+  });
+</script>
+
+</body>
+</html>
